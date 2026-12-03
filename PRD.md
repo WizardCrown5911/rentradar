@@ -1,6 +1,6 @@
 # RentRadar: Product Requirements Document
 
-**Team:** [team names]
+**Team:** Ethan, Jay, Bijay
 **Event:** UCL Entrepreneurs *Fix London* Hack Sprint, 3 Dec 2026
 **Track:** Home, flat hunting
 **Live prototype:** https://claude.ai/artifact/QPAZu3ozNFcjS6nrm1JNR7
