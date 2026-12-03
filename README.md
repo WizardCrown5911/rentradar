@@ -2,10 +2,10 @@
 
 **Find your next home. Not your next scam.**
 
-Built at the UCL Entrepreneurs *Fix London* Hack Sprint (3 Dec 2026), Home track: flat hunting.
+Built at the UCL Entrepreneurs *Fix London* Hack Sprint (3 Dec 2026), Home track: flat hunting. Full product spec: [PRD.md](PRD.md).
 
 ## The problem
-London renters decide fast, with strangers, with a deposit on the line. This hits students leaving halls and international students hardest. Scams ("I'm abroad, transfer the deposit and I'll post the keys"), hidden monthly costs and rules nobody explains turn renting into a gamble.
+London renters decide fast, with strangers, with a deposit on the line. This hits anyone new to London hardest: students, graduates and people moving from other cities or abroad, who often cannot view in person. Scams ("I'm abroad, transfer the deposit and I'll post the keys"), hidden monthly costs and rules nobody explains turn renting into a gamble.
 
 ## What it does
 Paste a listing, or the landlord's messages, and RentRadar gives you:
