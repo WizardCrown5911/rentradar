@@ -625,8 +625,8 @@ function handoff(){
   bubble('a',`I've read the RentRadar report. Verdict: ${R.rec[0]}. ${R.F.filter(f=>f.sev==='high').length?'The biggest worry: '+R.F.find(f=>f.sev==='high').title.toLowerCase()+'.':'No high-severity warnings.'} What would you like to know?`);
   $('sugg').innerHTML=SUGG.map(s=>`<button type="button">${esc(s)}</button>`).join('');
 }
-$('sugg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const t=b.textContent;b.remove();ask(t)}});
-$('cf').addEventListener('submit',e=>{e.preventDefault();const q=$('q').value.trim();if(q){$('q').value='';ask(q)}});
+$('sugg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const t=b.textContent;$('sugg').innerHTML='';ask(t)}});
+$('cf').addEventListener('submit',e=>{e.preventDefault();const q=$('q').value.trim();if(q){$('q').value='';$('sugg').innerHTML='';ask(q)}});
 function offline(q){
   const d=state.d,R=state.R,ql=q.toLowerCase();
   if(/scam|safe|legit|fraud/.test(ql)) return `I can't say for sure. Warning signs found: ${R.F.filter(f=>f.sev!=='low').map(f=>f.title.toLowerCase()).join('; ')||'none serious'}. ${R.rec[2]}`;
