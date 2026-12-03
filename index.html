@@ -212,12 +212,34 @@ body.in .land{opacity:0;transform:translateY(-4%);pointer-events:none;visibility
 .lnote{margin-top:18px;font-size:13px;color:#aab6cc}
 .lcred{position:absolute;right:12px;bottom:8px;font-size:11px;color:#9aa6bd}
 @media(max-width:760px){.lsteps{grid-template-columns:1fr}.lcta button,.lcta .go{flex:1 1 100%}}
+/* floating chat button */
+.fab{position:fixed;right:22px;bottom:96px;z-index:11;width:60px;height:60px;border-radius:50%;border:0;background:#16A57A;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 0 4px rgba(22,165,122,.25);transition:transform .2s,opacity .3s}
+.fab:hover{transform:scale(1.07)}.fab:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.fab .dot{position:absolute;top:6px;right:6px;width:12px;height:12px;border-radius:50%;background:#fff;border:2px solid #16A57A}
+.fab .tip{position:absolute;right:70px;white-space:nowrap;background:#101C35;color:#fff;font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px;opacity:0;pointer-events:none;transition:opacity .2s}
+.fab:hover .tip,.fab:focus-visible .tip{opacity:1}
+body:not(.in) .fab{bottom:24px}
+body.mopen .fab{opacity:0;pointer-events:none}
+.p-chat.flash{animation:flash 1s}
+@keyframes flash{0%,100%{box-shadow:none}30%{box-shadow:inset 0 0 0 3px #16A57A}}
+@media(max-width:760px){.fab{bottom:76px;right:14px;width:54px;height:54px}}
+/* chat popup */
+.app{grid-template-columns:minmax(0,330px) minmax(0,1fr)!important}
+.app .p-chat{display:none!important}
+body.chatopen .app .p-chat{display:flex!important;flex-direction:column;position:fixed;right:22px;bottom:168px;width:min(390px,calc(100vw - 28px));height:min(560px,calc(100vh - 210px));z-index:12;background:var(--card);border:1px solid var(--line)!important;border-radius:18px;box-shadow:0 20px 50px rgba(0,0,0,.4);overflow:hidden;animation:pop .25s cubic-bezier(.2,.8,.2,1);transform-origin:100% 100%}
+body.chatopen .p-chat .pb{flex:1;max-height:none;min-height:0;overflow:auto}
+@keyframes pop{from{opacity:0;transform:scale(.9) translateY(10px)}}
+.cx{margin-left:8px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:14px;cursor:pointer}
+body.chatopen .fab{background:#101C35;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+body.chatopen .fab .dot,body.chatopen .fab .tip{display:none}
+@media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)!important}body.chatopen .app .p-chat{right:8px;left:8px;width:auto;bottom:140px;height:calc(100vh - 230px)}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}.bar i{transition:none}}
 @media(max-width:1100px){.app{grid-template-columns:minmax(0,300px) minmax(0,1fr)}.p-chat{grid-column:1/-1;display:none}.app.chat .p-chat{display:flex}.app.chat .p-in,.app.chat .p-rep{display:none}}
 @media(max-width:760px){.tag{display:none}.app{grid-template-columns:minmax(0,1fr);padding:8px}.app .panel{display:none}.app[data-v=in] .p-in,.app[data-v=rep] .p-rep,.app[data-v=chat] .p-chat{display:flex}.mnav{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);background:var(--card)}.mnav button{border:0;background:none;color:var(--mute);padding:12px;font-weight:700;min-height:52px}.mnav button[aria-current=true]{color:var(--ink);box-shadow:inset 0 3px #16A57A}.cols,.ov{grid-template-columns:minmax(0,1fr)}.ring{margin:0 auto}}
 </style>
 </head>
 <body>
+<button class="fab" id="fab" aria-label="Ask RentRadar AI"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M12 8.5l.9 1.8 1.9.3-1.4 1.3.4 1.9-1.8-.9-1.8.9.4-1.9-1.4-1.3 1.9-.3z" fill="currentColor" stroke="none"/></svg><span class="dot" aria-hidden="true"></span><span class="tip">Ask RentRadar AI</span></button>
 <section class="land" id="land" aria-label="Welcome">
   <div class="land-top"><b><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2BC293" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 12l5-5"/><circle cx="12" cy="12" r="1.6" fill="#2BC293"/></svg>RentRadar</b></div>
   <div class="land-main">
@@ -296,7 +318,7 @@ body.in .land{opacity:0;transform:translateY(-4%);pointer-events:none;visibility
   </section>
 
   <section class="panel p-chat" aria-label="Ask RentRadar">
-    <div class="ph"><h2>2. Ask RentRadar</h2><span class="aibadge" id="aib">AI</span></div>
+    <div class="ph"><h2>Ask RentRadar</h2><span class="aibadge" id="aib">AI</span><button type="button" class="cx" id="cx" aria-label="Close chat">✕</button></div>
     <div class="pb"><div class="msgs" id="msgs"><div class="m sys">Your report is handed to the assistant automatically. Ask anything about this listing.</div></div></div>
     <div class="sugg" id="sugg"></div>
     <form class="ci" id="cf"><label for="q" class="sr" style="position:absolute;left:-9999px">Your question</label><input id="q" placeholder="Ask about this listing…" autocomplete="off"><button type="button" class="tb" id="qmic" hidden aria-label="Speak your question">🎤</button><button class="send">Send</button></form>
@@ -540,7 +562,8 @@ $('f').addEventListener('submit',e=>{e.preventDefault();document.querySelectorAl
 $('clr').onclick=()=>{for(const k of ['txt','rent','dep','area','beds','agent','title'])$(k).value='';$('bills').value='unknown';$('ten').value=1;$('txt').focus()};
 
 /* views on small screens */
-function setView(v){$('app').dataset.v=v;$('app').classList.toggle('chat',v==='chat');document.querySelectorAll('#mnav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v))}
+function chatPop(open){document.body.classList.toggle('chatopen',open);$('fab').setAttribute('aria-expanded',open);if(open)setTimeout(()=>$('q').focus({preventScroll:true}),260)}
+function setView(v){if(v==="chat"){chatPop(true);return}$('app').dataset.v=v;$('app').classList.toggle('chat',v==='chat');document.querySelectorAll('#mnav button').forEach(b=>b.setAttribute('aria-current',b.dataset.v===v))}
 $('mnav').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setView(b.dataset.v)});
 
 /* AI */
@@ -651,6 +674,9 @@ $('land').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!
   if(m==='check'){setView('in');$('txt').focus()}
   else if(m==='demo'){load(0);setView('rep')}
   else if(m==='move'){$('fm').querySelector('[data-m=move]').click()}});
+$('fab').addEventListener('click',()=>{if(!document.body.classList.contains('in'))enter();chatPop(!document.body.classList.contains("chatopen"))});
+$('cx').addEventListener('click',()=>{chatPop(false);$("fab").focus()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('chatopen')&&!document.body.classList.contains('mopen')){chatPop(false);$("fab").focus()}});
 // scroll-to-fold: pull down at top opens menu, scroll down closes it
 (function(){let acc=0,lock=0;const isOpen=()=>document.body.classList.contains('mopen');
  const atTop=e=>{const sc=e.target.closest&&e.target.closest('.app,.p-chat .pb,textarea');return !sc||sc.scrollTop<=0};
