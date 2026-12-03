@@ -233,12 +233,44 @@ body.chatopen .p-chat .pb{flex:1;max-height:none;min-height:0;overflow:auto}
 body.chatopen .fab{background:#101C35;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 body.chatopen .fab .dot,body.chatopen .fab .tip{display:none}
 @media(max-width:760px){.app{grid-template-columns:minmax(0,1fr)!important}body.chatopen .app .p-chat{right:8px;left:8px;width:auto;bottom:140px;height:calc(100vh - 230px)}}
+/* verdict popup */
+.vm{position:fixed;inset:0;z-index:20;display:none;place-items:center;padding:20px;background:rgba(6,12,26,.62);backdrop-filter:blur(3px)}
+.vm.on{display:grid;animation:fade .2s}
+@keyframes fade{from{opacity:0}}
+.vmc{width:min(460px,100%);max-height:calc(100vh - 40px);overflow:auto;background:var(--card);color:var(--ink);border-radius:22px;padding:28px 26px 22px;box-shadow:0 30px 70px rgba(0,0,0,.45);text-align:center;animation:pop .28s cubic-bezier(.2,.8,.2,1)}
+.vmc .ic{width:64px;height:64px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center}
+.vmc .ic svg{width:64px;height:64px}.vmc .ic path{stroke:#fff}
+.vmc.stop .ic circle{fill:var(--red)}.vmc.check .ic circle{fill:var(--or)}.vmc.ok .ic circle{fill:var(--em)}
+.vmc small{display:block;font-size:13px;color:var(--mute);margin-bottom:2px}
+.vmc h2{font-size:clamp(26px,4vw,32px);margin:0 0 8px;letter-spacing:-.02em}
+.vmc.stop h2{color:var(--red)}.vmc.check h2{color:var(--or)}.vmc.ok h2{color:var(--em)}
+.vmc>p{margin:0 auto 18px;max-width:34ch;font-size:16px;line-height:1.5}
+.vmc ol{text-align:left;margin:0 0 20px;padding:14px 16px 14px 34px;background:var(--soft);border-radius:14px;font-size:15px;display:grid;gap:6px}
+.vmc .bt{display:flex;gap:10px}
+.vmc .bt button{flex:1;min-height:48px;border-radius:999px;font-weight:700;font-size:15px;cursor:pointer;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.vmc .bt .pri{background:#16A57A;border-color:#16A57A;color:#fff}
+@media(max-width:480px){.vmc .bt{flex-direction:column}}
+/* calmer spacing + responsiveness */
+.vd{padding:14px 16px}.vd h2{font-size:20px}.vd svg{width:28px;height:28px}
+.todo{gap:10px}.todo li{padding:12px 14px;line-height:1.45}
+.sec2{margin:22px 0 10px!important}
+.hd{margin-bottom:18px}
+.p-rep .pb{padding:20px clamp(16px,2vw,28px)}
+.p-in .pb{padding:18px clamp(14px,1.6vw,22px)}
+@media(max-height:820px){.fb{display:none}.ft{padding-top:8px!important;padding-bottom:8px!important}}
+@media(max-width:1100px){.ft p,.ft>span:not(:last-child){display:none}}
+@media(max-width:900px){.app{grid-template-columns:minmax(0,1fr)!important}}
+.logo,.flogo{cursor:pointer}.logo:focus-visible,.flogo:focus-visible{outline:2px solid #16A57A;outline-offset:4px;border-radius:6px}
+.lnext{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;color:#dfe5f2;font-size:12px;font-weight:600;cursor:pointer;animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+@media(max-height:640px){.lnext{display:none}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}.bar i{transition:none}}
 @media(max-width:1100px){.app{grid-template-columns:minmax(0,300px) minmax(0,1fr)}.p-chat{grid-column:1/-1;display:none}.app.chat .p-chat{display:flex}.app.chat .p-in,.app.chat .p-rep{display:none}}
-@media(max-width:760px){.tag{display:none}.app{grid-template-columns:minmax(0,1fr);padding:8px}.app .panel{display:none}.app[data-v=in] .p-in,.app[data-v=rep] .p-rep,.app[data-v=chat] .p-chat{display:flex}.mnav{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);background:var(--card)}.mnav button{border:0;background:none;color:var(--mute);padding:12px;font-weight:700;min-height:52px}.mnav button[aria-current=true]{color:var(--ink);box-shadow:inset 0 3px #16A57A}.cols,.ov{grid-template-columns:minmax(0,1fr)}.ring{margin:0 auto}}
+@media(max-width:900px){.tag{display:none}.app{grid-template-columns:minmax(0,1fr);padding:8px}.app .panel{display:none}.app[data-v=in] .p-in,.app[data-v=rep] .p-rep,.app[data-v=chat] .p-chat{display:flex}.mnav{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);background:var(--card)}.mnav button{border:0;background:none;color:var(--mute);padding:12px;font-weight:700;min-height:52px}.mnav button[aria-current=true]{color:var(--ink);box-shadow:inset 0 3px #16A57A}.cols,.ov{grid-template-columns:minmax(0,1fr)}.ring{margin:0 auto}}
 </style>
 </head>
 <body>
+<div class="vm" id="vm" role="dialog" aria-modal="true" aria-labelledby="vmt"><div class="vmc" id="vmc"></div></div>
 <button class="fab" id="fab" aria-label="Ask RentRadar AI"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M12 8.5l.9 1.8 1.9.3-1.4 1.3.4 1.9-1.8-.9-1.8.9.4-1.9-1.4-1.3 1.9-.3z" fill="currentColor" stroke="none"/></svg><span class="dot" aria-hidden="true"></span><span class="tip">Ask RentRadar AI</span></button>
 <section class="land" id="land" aria-label="Welcome">
   <div class="land-top"><b><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2BC293" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 12l5-5"/><circle cx="12" cy="12" r="1.6" fill="#2BC293"/></svg>RentRadar</b></div>
@@ -257,6 +289,7 @@ body.chatopen .fab .dot,body.chatopen .fab .tip{display:none}
     </div>
     <p class="lnote">Free, no sign-up. Not legal advice: England rules, checked against GOV.UK.</p>
   </div>
+  <button class="lnext" id="lnext" aria-label="Scroll down to the checker"><span>Scroll to start</span><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
   <span class="lcred">Photo: Unsplash</span>
 </section>
 <nav class="fm" id="fm" aria-label="Main menu" inert>
@@ -273,7 +306,7 @@ body.chatopen .fab .dot,body.chatopen .fab .tip{display:none}
 </nav>
 <div class="page" id="page">
 <header>
-  <div class="logo"><svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#16A57A" stroke-width="2.5"/><circle cx="15" cy="15" r="7" fill="none" stroke="#16A57A" stroke-width="2" opacity=".6"/><path d="M15 15 L25 7" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="15" cy="15" r="2.5" fill="#fff"/></svg>RentRadar</div>
+  <div class="logo" id="home" role="link" tabindex="0" title="Back to start" aria-label="RentRadar home"><svg width="26" height="26" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#16A57A" stroke-width="2.5"/><circle cx="15" cy="15" r="7" fill="none" stroke="#16A57A" stroke-width="2" opacity=".6"/><path d="M15 15 L25 7" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="15" cy="15" r="2.5" fill="#fff"/></svg>RentRadar</div>
   <div class="tag">New to London? Check a room before you send money.</div>
   <div class="steps" aria-label="How it works"><span><i>1</i>Paste the advert</span><span><i>2</i>Spot scam signs &amp; real cost</span><span><i>3</i>Ask before you pay</span></div>
   <div class="demos" role="group" aria-label="Demo listings"><span>Try a demo:</span>
@@ -326,7 +359,7 @@ body.chatopen .fab .dot,body.chatopen .fab .tip{display:none}
 </div>
 <footer>
   <div class="ft">
-    <div class="flogo"><svg width="22" height="22" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#16A57A" stroke-width="2.5"/><circle cx="15" cy="15" r="7" fill="none" stroke="#16A57A" stroke-width="2" opacity=".6"/><path d="M15 15 L25 7" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="15" cy="15" r="2.5" fill="#fff"/></svg>RentRadar</div>
+    <div class="flogo" id="home2" role="link" tabindex="0" title="Back to start"><svg width="22" height="22" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13" fill="none" stroke="#16A57A" stroke-width="2.5"/><circle cx="15" cy="15" r="7" fill="none" stroke="#16A57A" stroke-width="2" opacity=".6"/><path d="M15 15 L25 7" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><circle cx="15" cy="15" r="2.5" fill="#fff"/></svg>RentRadar</div>
     <p class="fmis">Helping anyone new to London check a room before they send money.</p>
     <div class="fhelp"><span>Scammed? <a href="https://www.actionfraud.police.uk">Action Fraud</a> 0300 123 2040</span><span>Housing help: <a href="https://england.shelter.org.uk">Shelter</a> 0808 800 4444</span></div>
   </div>
@@ -548,7 +581,7 @@ function run(demo){
   d.bench='';d.benchsrc='';
   state={d,R:analyse(d),demo,img:demo!=null?DEMOS[demo].img:(shotURL||null)};costs=defaultCosts(d);summary=null;tab='ov';chat=[];
   $('out').innerHTML='<div class="empty"><div><div class="spin"></div><b>Checking warning signs…</b></div></div>';
-  setTimeout(()=>{render();handoff();if(sample)genSummary()},450);
+  setTimeout(()=>{render();handoff();verdictPop();if(sample)genSummary()},450);
   setView('rep');
 }
 function load(n){
@@ -660,7 +693,7 @@ $('mbtn').addEventListener('click',e=>{e.stopPropagation();menu(!document.body.c
 $('page').addEventListener('click',e=>{if(document.body.classList.contains('mopen')&&!e.target.closest('#mbtn')){e.preventDefault();e.stopPropagation();menu(false)}},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('mopen')){menu(false);$('mbtn').focus()}});
 $('fm').addEventListener('click',e=>{const a=e.target.closest('[data-m]');if(!a)return;e.preventDefault();menu(false);const m=a.dataset.m;
-  if(m==='home'){document.body.classList.remove('in');$('land').inert=false}
+  if(m==='home'){goHome()}
   else if(m==='check'){setView('in');$('txt').focus()}
   else if(m==='guide'){tab='ask';render();setView('rep')}
   else if(m==='costs'){tab='cost';render();setView('rep')}
@@ -677,6 +710,25 @@ $('land').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!
 $('fab').addEventListener('click',()=>{if(!document.body.classList.contains('in'))enter();chatPop(!document.body.classList.contains("chatopen"))});
 $('cx').addEventListener('click',()=>{chatPop(false);$("fab").focus()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('chatopen')&&!document.body.classList.contains('mopen')){chatPop(false);$("fab").focus()}});
+function verdictPop(){if(!state||!document.body.classList.contains('in'))return;const R=state.R,d=state.d;
+ const lvl=R.rec[1]==='var(--red)'?'stop':R.rec[1]==='var(--or)'?'check':'ok';
+ const icon=lvl==='ok'?'<path d="M7.5 12.5l3 3 6-6.5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>':'<path d="M12 7v6M12 16.5v.5" stroke-width="2.4" stroke-linecap="round"/>';
+ const acts=[...new Set(R.F.filter(f=>f.sev!=='low').map(f=>f.act))].slice(0,2);
+ $('vmc').className='vmc '+lvl;
+ $('vmc').innerHTML=`<div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/>${icon}</svg></div><small>${esc(d.title||'Your listing')}</small><h2 id="vmt">${R.rec[0]}</h2><p>${R.rec[2]}</p>${acts.length?`<ol>${acts.map(a=>`<li>${esc(a)}</li>`).join('')}</ol>`:''}<div class="bt"><button class="pri" data-vm="rep">See full report</button><button data-vm="ask">Ask RentRadar</button></div>`;
+ $('vm').classList.add('on');setTimeout(()=>$('vmc').querySelector('.pri').focus(),50)}
+function vmClose(){$('vm').classList.remove('on')}
+$('vm').addEventListener('click',e=>{if(e.target.id==='vm'){vmClose();return}const b=e.target.closest('[data-vm]');if(!b)return;vmClose();if(b.dataset.vm==='ask')chatPop(true)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('vm').classList.contains('on'))vmClose()});
+function goHome(){vmClose();chatPop(false);menu(false);document.body.classList.remove('in');$('land').inert=false;$('land').scrollTop=0}
+['home','home2'].forEach(id=>{$(id).addEventListener('click',goHome);$(id).addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();goHome()}})});
+$('lnext').addEventListener('click',()=>{enter();verdictPop()});
+(function(){const L=$('land');let acc=0,ty=null;const bottom=()=>L.scrollTop+L.clientHeight>=L.scrollHeight-2;
+ function down(dy){if(document.body.classList.contains('in'))return;if(dy>0&&bottom()){acc+=dy;if(acc>80){acc=0;enter();verdictPop()}}else acc=0}
+ L.addEventListener('wheel',e=>down(e.deltaY),{passive:true});
+ L.addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});
+ L.addEventListener('touchmove',e=>{if(ty==null)return;const y=e.touches[0].clientY;down((ty-y)*3);ty=y},{passive:true});
+ L.addEventListener('keydown',e=>{if(['ArrowDown','PageDown',' '].includes(e.key)&&e.target===L&&bottom()){enter();verdictPop()}})})();
 // scroll-to-fold: pull down at top opens menu, scroll down closes it
 (function(){let acc=0,lock=0;const isOpen=()=>document.body.classList.contains('mopen');
  const atTop=e=>{const sc=e.target.closest&&e.target.closest('.app,.p-chat .pb,textarea');return !sc||sc.scrollTop<=0};
