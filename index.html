@@ -182,6 +182,10 @@ footer a{color:#2BC293;font-weight:600}
 .tabs{position:sticky;top:0;background:var(--card);z-index:1}
 @media(max-width:1100px){.app .p-chat{border-left:0}}
 @media(max-width:760px){.app{margin:8px}.app .panel+.panel{border-left:0}.p-chat{position:static}.p-chat .pb{max-height:none}}
+.tag{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:1500px){.steps{display:none}}
+@media(max-width:1150px){.tag{display:none}}
+@media(max-width:760px){header{gap:8px}.demos{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto}.demos span{display:none}.chip{flex:none}.mbtn{margin-left:auto}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}.bar i{transition:none}}
 @media(max-width:1100px){.app{grid-template-columns:minmax(0,300px) minmax(0,1fr)}.p-chat{grid-column:1/-1;display:none}.app.chat .p-chat{display:flex}.app.chat .p-in,.app.chat .p-rep{display:none}}
 @media(max-width:760px){.tag{display:none}.app{grid-template-columns:minmax(0,1fr);padding:8px}.app .panel{display:none}.app[data-v=in] .p-in,.app[data-v=rep] .p-rep,.app[data-v=chat] .p-chat{display:flex}.mnav{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);background:var(--card)}.mnav button{border:0;background:none;color:var(--mute);padding:12px;font-weight:700;min-height:52px}.mnav button[aria-current=true]{color:var(--ink);box-shadow:inset 0 3px #16A57A}.cols,.ov{grid-template-columns:minmax(0,1fr)}.ring{margin:0 auto}}
@@ -518,7 +522,7 @@ function handoff(){
   bubble('a',`I've read the RentRadar report. Verdict: ${R.rec[0]}. ${R.F.filter(f=>f.sev==='high').length?'The biggest worry: '+R.F.find(f=>f.sev==='high').title.toLowerCase()+'.':'No high-severity warnings.'} What would you like to know?`);
   $('sugg').innerHTML=SUGG.map(s=>`<button type="button">${esc(s)}</button>`).join('');
 }
-$('sugg').addEventListener('click',e=>{const b=e.target.closest('button');if(b)ask(b.textContent)});
+$('sugg').addEventListener('click',e=>{const b=e.target.closest('button');if(b){const t=b.textContent;b.remove();ask(t)}});
 $('cf').addEventListener('submit',e=>{e.preventDefault();const q=$('q').value.trim();if(q){$('q').value='';ask(q)}});
 function offline(q){
   const d=state.d,R=state.R,ql=q.toLowerCase();
