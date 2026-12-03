@@ -191,14 +191,55 @@ footer a{color:#2BC293;font-weight:600}
 .mcta button{border:1px solid #3a4d75;background:#16A57A;color:#fff;border-radius:999px;padding:8px 14px;font-weight:600;font-size:13px;min-height:40px}
 .mcta button+button{background:transparent}
 @media(max-width:760px){.fm aside{display:block;max-width:none}.mq{margin-top:4px}.fm a{font-size:22px}}
+/* landing */
+.land{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;color:#fff;background:linear-gradient(90deg,rgba(10,20,40,.92) 0%,rgba(10,20,40,.7) 55%,rgba(10,20,40,.35)),url(img/london.jpg) center/cover;transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1);overflow:auto}
+body.in .land{opacity:0;transform:translateY(-4%);pointer-events:none;visibility:hidden;transition:opacity .5s,transform .6s,visibility 0s .6s}
+.land-top{display:flex;align-items:center;justify-content:space-between;padding:18px max(4vw,16px)}
+.land-top b{display:flex;gap:10px;align-items:center;font-size:20px}
+.land-main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:12px max(4vw,16px) 24px;max-width:1100px}
+.land h1{font-size:clamp(30px,4.4vw,56px);line-height:1.04;letter-spacing:-.03em;margin:0 0 14px;max-width:13em}
+.land h1 em{font-style:normal;color:#2BC293}
+.land .lead{font-size:clamp(16px,1.6vw,20px);color:#d6deec;max-width:34em;margin:0 0 26px}
+.lsteps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;max-width:900px;margin:0 0 28px;padding:0;list-style:none}
+.lsteps li{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:14px 16px;backdrop-filter:blur(6px)}
+.lsteps li span{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#16A57A;font-weight:700;font-size:14px;margin-bottom:6px}
+.lsteps li b{display:block;font-size:16px}.lsteps li p{margin:2px 0 0;color:#c9d3e6;font-size:14px}
+.lcta{display:flex;gap:10px;flex-wrap:wrap}
+.lcta button{min-height:50px;padding:0 24px;border-radius:999px;font-weight:700;font-size:16px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;cursor:pointer}
+.lcta .go{background:#16A57A;border-color:#16A57A;width:auto;flex:none;margin:0;height:50px;padding:0 24px}
+.lcta{align-items:center}
+.lcta button:hover{filter:brightness(1.1)}
+.lnote{margin-top:18px;font-size:13px;color:#aab6cc}
+.lcred{position:absolute;right:12px;bottom:8px;font-size:11px;color:#9aa6bd}
+@media(max-width:760px){.lsteps{grid-template-columns:1fr}.lcta button,.lcta .go{flex:1 1 100%}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}.bar i{transition:none}}
 @media(max-width:1100px){.app{grid-template-columns:minmax(0,300px) minmax(0,1fr)}.p-chat{grid-column:1/-1;display:none}.app.chat .p-chat{display:flex}.app.chat .p-in,.app.chat .p-rep{display:none}}
 @media(max-width:760px){.tag{display:none}.app{grid-template-columns:minmax(0,1fr);padding:8px}.app .panel{display:none}.app[data-v=in] .p-in,.app[data-v=rep] .p-rep,.app[data-v=chat] .p-chat{display:flex}.mnav{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);background:var(--card)}.mnav button{border:0;background:none;color:var(--mute);padding:12px;font-weight:700;min-height:52px}.mnav button[aria-current=true]{color:var(--ink);box-shadow:inset 0 3px #16A57A}.cols,.ov{grid-template-columns:minmax(0,1fr)}.ring{margin:0 auto}}
 </style>
 </head>
 <body>
+<section class="land" id="land" aria-label="Welcome">
+  <div class="land-top"><b><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2BC293" stroke-width="2.2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 12l5-5"/><circle cx="12" cy="12" r="1.6" fill="#2BC293"/></svg>RentRadar</b></div>
+  <div class="land-main">
+    <h1>New to London? Check a room <em>before</em> you send money.</h1>
+    <p class="lead">Rental scams target people who can't view in person. RentRadar reads any advert or landlord message and tells you, in plain English, what looks wrong, what it really costs, and what to ask.</p>
+    <ol class="lsteps">
+      <li><span>1</span><b>Paste the advert</b><p>Copy the text, the landlord's messages, or upload a screenshot.</p></li>
+      <li><span>2</span><b>See the warning signs</b><p>A clear verdict, the real monthly cost and the UK rules that apply.</p></li>
+      <li><span>3</span><b>Ask before you pay</b><p>Chat through it, or get a message to send the landlord.</p></li>
+    </ol>
+    <div class="lcta">
+      <button class="go" data-l="check">Check a listing</button>
+      <button data-l="demo">See an example</button>
+      <button data-l="move">I'm moving to London</button>
+    </div>
+    <p class="lnote">Free, no sign-up. Not legal advice: England rules, checked against GOV.UK.</p>
+  </div>
+  <span class="lcred">Photo: Unsplash</span>
+</section>
 <nav class="fm" id="fm" aria-label="Main menu" inert>
   <ul>
+    <li style="--i:0"><a href="#" data-m="home">Home</a></li>
     <li style="--i:0"><a href="#" data-m="check">Check a listing</a></li>
     <li style="--i:1"><a href="#" data-m="guide">New to London? <i>Start here</i></a></li>
     <li style="--i:2"><a href="#" data-m="ask">Ask RentRadar</a></li>
@@ -596,7 +637,8 @@ $('mbtn').addEventListener('click',e=>{e.stopPropagation();menu(!document.body.c
 $('page').addEventListener('click',e=>{if(document.body.classList.contains('mopen')&&!e.target.closest('#mbtn')){e.preventDefault();e.stopPropagation();menu(false)}},true);
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('mopen')){menu(false);$('mbtn').focus()}});
 $('fm').addEventListener('click',e=>{const a=e.target.closest('[data-m]');if(!a)return;e.preventDefault();menu(false);const m=a.dataset.m;
-  if(m==='check'){setView('in');$('txt').focus()}
+  if(m==='home'){document.body.classList.remove('in');$('land').inert=false}
+  else if(m==='check'){setView('in');$('txt').focus()}
   else if(m==='guide'){tab='ask';render();setView('rep')}
   else if(m==='costs'){tab='cost';render();setView('rep')}
   else if(m==='ask'){setView('chat');$('q').focus()}
@@ -604,10 +646,15 @@ $('fm').addEventListener('click',e=>{const a=e.target.closest('[data-m]');if(!a)
   else if(m==='search'){setView('in');bubble('a',`Looking for a place? Paste the advert or the landlord's messages on the left, or read a screenshot. RentRadar checks it for scam signs, works out the real monthly cost and gives you questions to ask. Tip: find 2-3 similar flats nearby and put one rent in Costs to see if the price is fair.`);$('txt').focus()}
   else if(m==='help'){setView('chat');bubble('a','Already paid someone you think is a scammer?\n1. Call your bank now: they may be able to stop or recover the payment.\n2. Report it to Action Fraud: 0300 123 2040 or actionfraud.police.uk\n3. For housing advice, call Shelter free: 0808 800 4444.\n4. Tell your university or employer housing team.')}
 });
+function enter(){document.body.classList.add('in');$('land').inert=true}
+$('land').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!b)return;const m=b.dataset.l;enter();
+  if(m==='check'){setView('in');$('txt').focus()}
+  else if(m==='demo'){load(0);setView('rep')}
+  else if(m==='move'){$('fm').querySelector('[data-m=move]').click()}});
 // scroll-to-fold: pull down at top opens menu, scroll down closes it
 (function(){let acc=0,lock=0;const isOpen=()=>document.body.classList.contains('mopen');
  const atTop=e=>{const sc=e.target.closest&&e.target.closest('.app,.p-chat .pb,textarea');return !sc||sc.scrollTop<=0};
- function go(dy,e){const now=Date.now();if(now<lock)return;
+ function go(dy,e){const now=Date.now();if(now<lock||!document.body.classList.contains('in'))return;
   if(isOpen()){if(dy>0){acc+=dy;if(acc>40){menu(false);acc=0;lock=now+700}}else acc=0}
   else if(dy<0&&atTop(e)){acc+=-dy;if(acc>120){menu(true);acc=0;lock=now+700}}else acc=0}
  window.addEventListener('wheel',e=>go(e.deltaY,e),{passive:true});
