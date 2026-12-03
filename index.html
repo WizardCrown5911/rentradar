@@ -279,6 +279,9 @@ body.chatopen .fab .dot,body.chatopen .fab .tip{display:none}
 .ukmap figcaption{font-size:13px;color:#c9d3e6;text-align:center;max-width:22em;margin-top:6px}
 @media(max-width:1180px){.ukmap{display:none}}
 @media(prefers-reduced-motion:reduce){.ukmap .arc,.ukmap .lpulse{animation:none}}
+.vmbar{height:4px;border-radius:4px;background:var(--soft);margin-top:16px;overflow:hidden}.vmbar i{display:block;height:100%;background:currentColor;opacity:.5;animation:vmbar 5s linear forwards}
+.vmc.stop .vmbar{color:var(--red)}.vmc.check .vmbar{color:var(--or)}
+@keyframes vmbar{from{width:100%}to{width:0}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}.bar i{transition:none}}
 @media(max-width:1100px){.app{grid-template-columns:minmax(0,300px) minmax(0,1fr)}.p-chat{grid-column:1/-1;display:none}.app.chat .p-chat{display:flex}.app.chat .p-in,.app.chat .p-rep{display:none}}
 @media(max-width:900px){.tag{display:none}.app{grid-template-columns:minmax(0,1fr);padding:8px}.app .panel{display:none}.app[data-v=in] .p-in,.app[data-v=rep] .p-rep,.app[data-v=chat] .p-chat{display:flex}.mnav{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);background:var(--card)}.mnav button{border:0;background:none;color:var(--mute);padding:12px;font-weight:700;min-height:52px}.mnav button[aria-current=true]{color:var(--ink);box-shadow:inset 0 3px #16A57A}.cols,.ov{grid-template-columns:minmax(0,1fr)}.ring{margin:0 auto}}
@@ -511,7 +514,6 @@ function vOverview(d,R){
   if(acts.length<3) for(const q of questions(d,R)) if(acts.length<3&&!acts.includes(q)) acts.push(q);
   const pic=state.img?`<div class="picwrap"><img class="pic" src="${esc(state.img)}" alt="Listing photo"><small>${state.demo!=null?'Stock photo':'Your screenshot'}</small></div>`:'';
   return `<div class="hd"><div class="hdl">${pic}<div><b>${esc(d.title||'Your listing')}</b><span>${esc(d.area||'Area not given')}${d.rent?' · '+gbp(+d.rent)+'/mo':''}${d.beds?' · '+esc(d.beds)+' bed':''}</span></div></div>${state.demo!=null?'<span class="demo">Demo</span>':''}</div>
-  <div class="vd ${lvl}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/>${icon}</svg><div><h2>${R.rec[0]}</h2><p>${R.rec[2]}</p></div></div>
   <h3 class="sec2">What to do next</h3>
   <ol class="todo">${acts.slice(0,3).map(a=>`<li>${esc(a)}</li>`).join('')}</ol>
   <div class="facts">
@@ -729,14 +731,16 @@ $('land').addEventListener('click',e=>{const b=e.target.closest('[data-l]');if(!
 $('fab').addEventListener('click',()=>{if(!document.body.classList.contains('in'))enter();chatPop(!document.body.classList.contains("chatopen"))});
 $('cx').addEventListener('click',()=>{chatPop(false);$("fab").focus()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('chatopen')&&!document.body.classList.contains('mopen')){chatPop(false);$("fab").focus()}});
+let vmT=null;
 function verdictPop(){if(!state||!document.body.classList.contains('in'))return;const R=state.R,d=state.d;
  const lvl=R.rec[1]==='var(--red)'?'stop':R.rec[1]==='var(--or)'?'check':'ok';
+ if(lvl==='ok')return;
  const icon=lvl==='ok'?'<path d="M7.5 12.5l3 3 6-6.5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>':'<path d="M12 7v6M12 16.5v.5" stroke-width="2.4" stroke-linecap="round"/>';
  const acts=[...new Set(R.F.filter(f=>f.sev!=='low').map(f=>f.act))].slice(0,2);
  $('vmc').className='vmc '+lvl;
  $('vmc').innerHTML=`<div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/>${icon}</svg></div><small>${esc(d.title||'Your listing')}</small><h2 id="vmt">${R.rec[0]}</h2><p>${R.rec[2]}</p>${acts.length?`<ol>${acts.map(a=>`<li>${esc(a)}</li>`).join('')}</ol>`:''}<div class="bt"><button class="pri" data-vm="rep">See full report</button><button data-vm="ask">Ask RentRadar</button></div>`;
- $('vm').classList.add('on');setTimeout(()=>$('vmc').querySelector('.pri').focus(),50)}
-function vmClose(){$('vm').classList.remove('on')}
+ $('vmc').insertAdjacentHTML('beforeend','<div class="vmbar"><i></i></div>');$('vm').classList.add('on');setTimeout(()=>$('vmc').querySelector('.pri').focus(),50);clearTimeout(vmT);vmT=setTimeout(vmClose,5000)}
+function vmClose(){clearTimeout(vmT);$('vm').classList.remove('on')}
 $('vm').addEventListener('click',e=>{if(e.target.id==='vm'){vmClose();return}const b=e.target.closest('[data-vm]');if(!b)return;vmClose();if(b.dataset.vm==='ask')chatPop(true)});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('vm').classList.contains('on'))vmClose()});
 function goHome(){vmClose();chatPop(false);menu(false);document.body.classList.remove('in');$('land').inert=false;$('land').scrollTop=0}
