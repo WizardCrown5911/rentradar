@@ -732,7 +732,7 @@ $('fab').addEventListener('click',()=>{if(!document.body.classList.contains('in'
 $('cx').addEventListener('click',()=>{chatPop(false);$("fab").focus()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&document.body.classList.contains('chatopen')&&!document.body.classList.contains('mopen')){chatPop(false);$("fab").focus()}});
 let vmT=null;
-function verdictPop(){if(!state||!document.body.classList.contains('in'))return;const R=state.R,d=state.d;
+function verdictPop(){return;if(!state||!document.body.classList.contains('in'))return;const R=state.R,d=state.d;
  const lvl=R.rec[1]==='var(--red)'?'stop':R.rec[1]==='var(--or)'?'check':'ok';
  if(lvl==='ok')return;
  const icon=lvl==='ok'?'<path d="M7.5 12.5l3 3 6-6.5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>':'<path d="M12 7v6M12 16.5v.5" stroke-width="2.4" stroke-linecap="round"/>';
