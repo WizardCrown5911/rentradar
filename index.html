@@ -186,6 +186,11 @@ footer a{color:#2BC293;font-weight:600}
 @media(max-width:1500px){.steps{display:none}}
 @media(max-width:1150px){.tag{display:none}}
 @media(max-width:760px){header{gap:8px}.demos{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto}.demos span{display:none}.chip{flex:none}.mbtn{margin-left:auto}}
+.mq{display:block;margin-top:12px;color:#fff;font-weight:600;font-size:13px}
+.mcta{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.mcta button{border:1px solid #3a4d75;background:#16A57A;color:#fff;border-radius:999px;padding:8px 14px;font-weight:600;font-size:13px;min-height:40px}
+.mcta button+button{background:transparent}
+@media(max-width:760px){.fm aside{display:block;font-size:0;max-width:none}.fm aside b{display:none}.mq{font-size:13px;margin-top:4px}.fm a{font-size:22px}}
 @media(prefers-reduced-motion:reduce){.spin{animation:none}.bar i{transition:none}}
 @media(max-width:1100px){.app{grid-template-columns:minmax(0,300px) minmax(0,1fr)}.p-chat{grid-column:1/-1;display:none}.app.chat .p-chat{display:flex}.app.chat .p-in,.app.chat .p-rep{display:none}}
 @media(max-width:760px){.tag{display:none}.app{grid-template-columns:minmax(0,1fr);padding:8px}.app .panel{display:none}.app[data-v=in] .p-in,.app[data-v=rep] .p-rep,.app[data-v=chat] .p-chat{display:flex}.mnav{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);background:var(--card)}.mnav button{border:0;background:none;color:var(--mute);padding:12px;font-weight:700;min-height:52px}.mnav button[aria-current=true]{color:var(--ink);box-shadow:inset 0 3px #16A57A}.cols,.ov{grid-template-columns:minmax(0,1fr)}.ring{margin:0 auto}}
@@ -200,7 +205,9 @@ footer a{color:#2BC293;font-weight:600}
     <li style="--i:3"><a href="#" data-m="costs">Real costs</a></li>
     <li style="--i:4"><a href="#" data-m="help">Get help</a></li>
   </ul>
-  <aside><b>Already sent money?</b>Call your bank now, then report it to Action Fraud on 0300 123 2040. Shelter's free helpline is 0808 800 4444.</aside>
+  <aside><b>Already sent money?</b>Call your bank now, then report it to Action Fraud on 0300 123 2040. Shelter's free helpline is 0808 800 4444.
+    <span class="mq">Where are you up to?</span>
+    <span class="mcta"><button type="button" data-m="move">I'm moving to London</button><button type="button" data-m="search">I'm looking for a place</button></span></aside>
 </nav>
 <div class="page" id="page">
 <header>
@@ -594,6 +601,8 @@ $('fm').addEventListener('click',e=>{const a=e.target.closest('[data-m]');if(!a)
   else if(m==='guide'){tab='ask';render();setView('rep')}
   else if(m==='costs'){tab='cost';render();setView('rep')}
   else if(m==='ask'){setView('chat');$('q').focus()}
+  else if(m==='move'){$('abroad').checked=true;setView('chat');bubble('a',`Moving to London: a quick plan.\n1. Don't sign or pay for anything you haven't seen. Book a short stay (halls, hostel, a friend) for your first 2-4 weeks and view flats in person.\n2. Sorting it from afar? Use your university or employer housing team, or ask for a live video tour that starts outside, showing the street name and door number.\n3. Budget for more than rent: deposit (max 5 weeks), first month, bills, council tax (students usually exempt) and travel.\n4. Get your Right to Rent share code from GOV.UK. Never email passport copies to strangers.\n5. Paste any advert into RentRadar before you pay.`)}
+  else if(m==='search'){setView('in');bubble('a',`Looking for a place? Paste the advert or the landlord's messages on the left, or read a screenshot. RentRadar checks it for scam signs, works out the real monthly cost and gives you questions to ask. Tip: find 2-3 similar flats nearby and put one rent in Costs to see if the price is fair.`);$('txt').focus()}
   else if(m==='help'){setView('chat');bubble('a','Already paid someone you think is a scammer?\n1. Call your bank now: they may be able to stop or recover the payment.\n2. Report it to Action Fraud: 0300 123 2040 or actionfraud.police.uk\n3. For housing advice, call Shelter free: 0808 800 4444.\n4. Tell your university or employer housing team.')}
 });
 renderTabs();
