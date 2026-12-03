@@ -605,6 +605,16 @@ $('fm').addEventListener('click',e=>{const a=e.target.closest('[data-m]');if(!a)
   else if(m==='search'){setView('in');bubble('a',`Looking for a place? Paste the advert or the landlord's messages on the left, or read a screenshot. RentRadar checks it for scam signs, works out the real monthly cost and gives you questions to ask. Tip: find 2-3 similar flats nearby and put one rent in Costs to see if the price is fair.`);$('txt').focus()}
   else if(m==='help'){setView('chat');bubble('a','Already paid someone you think is a scammer?\n1. Call your bank now: they may be able to stop or recover the payment.\n2. Report it to Action Fraud: 0300 123 2040 or actionfraud.police.uk\n3. For housing advice, call Shelter free: 0808 800 4444.\n4. Tell your university or employer housing team.')}
 });
+// scroll-to-fold: pull down at top opens menu, scroll down closes it
+(function(){let acc=0,lock=0;const isOpen=()=>document.body.classList.contains('mopen');
+ const atTop=e=>{const sc=e.target.closest&&e.target.closest('.app,.p-chat .pb,textarea');return !sc||sc.scrollTop<=0};
+ function go(dy,e){const now=Date.now();if(now<lock)return;
+  if(isOpen()){if(dy>0){acc+=dy;if(acc>40){menu(false);acc=0;lock=now+700}}else acc=0}
+  else if(dy<0&&atTop(e)){acc+=-dy;if(acc>120){menu(true);acc=0;lock=now+700}}else acc=0}
+ window.addEventListener('wheel',e=>go(e.deltaY,e),{passive:true});
+ let ty=null;window.addEventListener('touchstart',e=>{ty=e.touches[0].clientY},{passive:true});
+ window.addEventListener('touchmove',e=>{if(ty==null)return;const y=e.touches[0].clientY;go((ty-y)*3,e);ty=y},{passive:true});
+ window.addEventListener('touchend',()=>{ty=null;acc=0},{passive:true});})();
 renderTabs();
 load(0);
 }
